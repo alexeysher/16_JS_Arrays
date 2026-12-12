@@ -100,8 +100,8 @@ function processTemperatures(temperatures) {
     console.log("First temperature above 30:", firstAbove30);
     const weeklyAverages = temperatures.map(week => week.reduce((sum, temp) => sum + temp, 0) / week.length);
     console.log("Weekly averages:", weeklyAverages);
-    const sortedTemperatures = temperatures.map(week => [...week].sort((a, b) => b - a));
-    printTemperaturesString("Sorted temperatures (descending)", sortedTemperatures);
+    allTemperatures.sort((a, b) => b - a);
+    console.log("Sorted temperatures (descending)", allTemperatures);
     const report = temperatures.map((week, weekIndex) => {
         return week.map((temp, dayIndex) => `Week ${weekIndex + 1}, Day ${dayIndex + 1}: ${temp}`).join('\n');
     }).join('\n');

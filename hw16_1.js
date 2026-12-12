@@ -21,7 +21,7 @@ testCases = [
 
 for (let numbers of testCases) {
     console.log(getEvenNumbers(numbers));
-    console.log(getSquares(numbers));
+    console.log(getSquaresOfEvenNumbers(numbers));
     console.log(getSumOfEvenNumbers(numbers));
 }
 
@@ -52,22 +52,23 @@ function getEvenNumbers(numbers) {
 }
 
 
-function getSquares(numbers) {
-    // returns array of squares of numbers contained in the given array of numbers
+function getSquaresOfEvenNumbers(numbers) {
+    // returns array of squares of even numbers contained in the given array of numbers
     // if given numbers is not an array or empty or contains non-integers returns `null`
-    console.log("getSquares ", numbers, "---------------");
-    // check if numbers is a not empty array of integers
-    if (!checkNumbers(numbers)) {
+    console.log("getSquaresOfEvenNumbers ", numbers, "---------------");
+    // get even numbers from the given array of numbers
+    const evenNumbers = getEvenNumbers(numbers);
+    if (evenNumbers === null) {
         return null;
-    }
-    return numbers.map((number) => number * number);
+    };
+    return evenNumbers.map((number) => number * number);
 }
 
 function getSumOfEvenNumbers(numbers) {
     // returns sum of even numbers contained in the given array of numbers
     // if given numbers is not an array or empty or contains non-integers returns `null`
     console.log("getSumOfEvenNumbers ", numbers, "---------------");
-    // check if numbers is a not empty array of integers
+    // get even numbers from the given array of numbers
     const evenNumbers = getEvenNumbers(numbers);
     if (evenNumbers === null) {
         return null;
