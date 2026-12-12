@@ -26,15 +26,15 @@ for (let numbers of testCases) {
 }
 
 
-function checkArray(numbers) {
+function checkNumbers(numbers) {
     // check if numbers is an array and not empty and contains only integers
     if (!Array.isArray(numbers) || numbers.length === 0) {
-        console.log("Error: numbers must be a not empty array")
-        return false
+        console.log("Error: numbers must be a not empty array");
+        return false;
     }
     if (!numbers.every(Number.isInteger)) {
-        console.log("Error: numbers must contain only integers")
-        return false
+        console.log("Error: numbers must contain only integers");
+        return false;
     }
     return true;
 }
@@ -45,7 +45,7 @@ function getEvenNumbers(numbers) {
     // if given numbers is not an array or empty or contains non-integers returns `null`
     console.log("getEvenNumbers ", numbers, "---------------");
     // check if numbers is a not empty array of integers
-    if (!checkArray(numbers)) {
+    if (!checkNumbers(numbers)) {
         return null;
     }
     return numbers.filter((number) => number % 2 === 0);
@@ -57,7 +57,7 @@ function getSquares(numbers) {
     // if given numbers is not an array or empty or contains non-integers returns `null`
     console.log("getSquares ", numbers, "---------------");
     // check if numbers is a not empty array of integers
-    if (!checkArray(numbers)) {
+    if (!checkNumbers(numbers)) {
         return null;
     }
     return numbers.map((number) => number * number);
@@ -74,60 +74,3 @@ function getSumOfEvenNumbers(numbers) {
     };
     return evenNumbers.reduce((sum, number) => sum + number, 0);
 }
-
-/*
-2. очередь задач
-Дан массив:
-const tasks = ["email", "report", "backup"];
-Написать функцию, которая работает с копией массива: добавляет задачу в
-начало и в конец, затем удаляет первую и последнюю задачи. Вернуть оставшийся
-массив и обе удалённые задачи. Проверить, что исходный массив не изменился, а
-методы возвращают ожидаемые значения.
-*/
-
-function processTasks(tasks) {
-    // check if tasks is an array and not empty and contains only strings
-    if (!Array.isArray(tasks) || tasks.length === 0) {
-        console.log("Error: tasks must be a not empty array")
-        return null
-    }
-    if (!tasks.every(task => typeof task === 'string')) {
-        console.log("Error: tasks must contain only strings")
-        return null
-    }
-    newTasks = [...tasks];
-    // add task to the beginning and end
-    newTasks.unshift("new_task_start");
-    newTasks.push("new_task_end");
-    // remove the first and last tasks
-    const removedTasks = [newTasks.shift(), newTasks.pop()];
-    return { remainingTasks: newTasks, removedTasks };
-}
-
-/*
-3. обработка результатов контрольной
-*
-Дан массив баллов [78, 45, 90, 67, 45, 100, 39].
-Написать функции, которые:
-
-оставляют только баллы от 60 и выше;
-
-удаляют повторы;
-
-сортируют результат по убыванию;
-
-находят минимальный и максимальный баллы;
-
-считают среднее значение;
-
-проверяют с помощью some и every, есть ли неудовлетворительный балл и
-все ли результаты находятся в диапазоне от 0 до 100.
-*/
-
-/*
-4. отчёт по температурам за несколько недель
-**
-Даны вложенные массивы, где каждый внутренний массив содержит измерения
-за одну неделю:
-
-*/

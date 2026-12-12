@@ -116,12 +116,3 @@ function getAverage(marks) {
     const sum = marks.reduce((sum, mark) => sum + mark, 0);
     return sum / marks.length;
 }
-
-
-/*
-4. отчёт по температурам за несколько недель
-**
-Даны вложенные массивы, где каждый внутренний массив содержит измерения
-за одну неделю:
-
-*/

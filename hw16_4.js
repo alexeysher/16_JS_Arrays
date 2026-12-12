@@ -67,6 +67,19 @@ function printTemperaturesString(title,temperatures) {
     console.log("]");
 }
 
+function checkTemperatures(temperatures) {
+    // check if temperatures is an array and not empty and contains only arrays of numbers
+    if (!Array.isArray(temperatures) || temperatures.length === 0) {
+        console.log("Error: temperatures must be a not empty array")
+        return false;
+    }
+    if (temperatures.some(week => !Array.isArray(week) || week.length === 0 || !week.every(temp => Number.isFinite(temp)))) {
+        console.log("Error: temperatures must contain only not empty arrays of numbers")
+        return false;
+    }
+    return true;
+}
+
 function processTemperatures(temperatures) {
     console.log("processTemperatures ", "---------------");
     printTemperaturesString("Input temperatures", temperatures);
@@ -90,22 +103,9 @@ function processTemperatures(temperatures) {
     const sortedTemperatures = temperatures.map(week => [...week].sort((a, b) => b - a));
     printTemperaturesString("Sorted temperatures (descending)", sortedTemperatures);
     const report = temperatures.map((week, weekIndex) => {
-        return week.map((temp, dayIndex) => `Week ${weekIndex + 1}, Day ${dayIndex + 1}: ${temp}°C`).join('\n');
+        return week.map((temp, dayIndex) => `Week ${weekIndex + 1}, Day ${dayIndex + 1}: ${temp}`).join('\n');
     }).join('\n');
     console.log("Temperature report:\n" + report);
-    return true;
-}
-
-function checkTemperatures(temperatures) {
-    // check if temperatures is an array and not empty and contains only arrays of numbers
-    if (!Array.isArray(temperatures) || temperatures.length === 0) {
-        console.log("Error: temperatures must be a not empty array")
-        return false;
-    }
-    if (temperatures.some(week => !Array.isArray(week) || week.length === 0 || !week.every(temp => Number.isFinite(temp)))) {
-        console.log("Error: temperatures must contain only not empty arrays of numbers")
-        return false;
-    }
     return true;
 }
 
